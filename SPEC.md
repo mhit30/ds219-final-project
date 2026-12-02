@@ -2,8 +2,8 @@
 ## Will and Will Not Do
 
 The MVP will do:
-    1. Allow users to upload a CSV file of their expenses, or add single expenses by hand, and view their data in the app. 
-    2. Allows users to setup groupings and budgets of how much they'd like to spend each month on some category. 
+    1. Allow users to upload a CSV file of their expenses, or add single expenses by hand, and view their data in the app.
+    2. Allows users to setup groupings and budgets of how much they'd like to spend each month on some category.
     3. Allows users to view graphs and charts of their spending for more insightful GUIs.
 
 The MVP will not:
@@ -25,7 +25,7 @@ npm install
 
 npm run start
 ```
+
 ## Language and Framework
 
 The application will primarily be written in JavaScript with the React.js library. Furthermore, we will also be using HTML and CSS to develop the graphical user interface. Furthermore, we will be using the NPM package management tool.
-
