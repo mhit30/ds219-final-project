@@ -6,7 +6,7 @@ My friends and I, wastes our time on budgeting and financial planning. The small
 
 The only prerequisite for this project is that you must have NodeJS installed.
 
-Here follow the instructions for installation [here](https://nodejs.org/en/download).
+Follow the [Node.js installation instructions](https://nodejs.org/en/download).
 
 There are no environment variable requirements.
 
@@ -14,7 +14,7 @@ There are no environment variable requirements.
 
 ### Without a container
 
-```
+```bash
 git clone git@github.com:mhit30/ds219-final-project.git
 
 cd ds219-final-project
@@ -26,7 +26,7 @@ npm run start
 
 ### With container
 
-```
+```bash
 docker build -f Containerfile -t my-app:latest .
 
 docker run -p 5173:5173 my-app:latest

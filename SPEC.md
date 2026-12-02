@@ -16,7 +16,7 @@ The MVP will not:
 
 The user will run the application by first cloning it from GitHub to their local machine, cd'ing into the directory, and running npm run start. Here are the exact commands:
 
-```
+```bash
 git clone git@github.com:mhit30/ds219-final-project.git
 
 cd ds219-final-project
