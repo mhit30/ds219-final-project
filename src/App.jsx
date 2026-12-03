@@ -13,6 +13,11 @@ export default function App() {
 
   const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
   const total = expenses.reduce((sum, x) => sum + x.amount, 0)
+  // Clearing expenses also drops custom categories that never got a budget.
+  const clearAll = () => {
+    setExpenses([])
+    setBudgets(b => Object.fromEntries(Object.entries(b).filter(([, v]) => v > 0)))
+  }
 
   return (
     <>
@@ -24,7 +29,7 @@ export default function App() {
       <section>
         <div className="head">
           <h2>Expenses <span className="muted">· {sorted.length} totaling ${total.toFixed(2)}</span></h2>
-          {sorted.length > 0 && <button className="ghost" onClick={() => setExpenses([])}>Clear all</button>}
+          {sorted.length > 0 && <button className="ghost" onClick={clearAll}>Clear all</button>}
         </div>
         {sorted.length === 0 ? <p>No expenses yet.</p> : (
           <table>
