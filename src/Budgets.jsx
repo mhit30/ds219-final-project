@@ -10,7 +10,7 @@ export default function Budgets({ expenses, budgets, setBudgets, month, setMonth
   const spent = {}
   for (const x of expenses) if (x.date.startsWith(month)) spent[x.category] = (spent[x.category] || 0) + x.amount
   const used = new Set(expenses.map(x => x.category))
-  const categories = [...new Set([...Object.keys(budgets), ...Object.keys(spent)])].sort()
+  const categories = [...new Set([...Object.keys(budgets), ...used])].sort()
 
   const setBudget = (category, value) => {
     const amount = value === '' ? null : Number(value)

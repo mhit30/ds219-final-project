@@ -22,6 +22,12 @@ export default function App() {
   }
   const categories = [...new Set([...Object.keys(budgets), ...expenses.map(x => x.category)])].sort()
   const total = expenses.reduce((sum, x) => sum + x.amount, 0)
+  // Jump to the newest added month so imported spending is visible right away.
+  const addExpenses = rows => {
+    setExpenses(prev => [...prev, ...rows])
+    const newest = rows.map(x => x.date.slice(0, 7)).sort().pop()
+    if (newest) setMonth(newest)
+  }
   // Clearing expenses also drops custom categories that never got a budget.
   const clearAll = () => {
     setExpenses([])
@@ -33,7 +39,7 @@ export default function App() {
     <>
     <header><div><h1>Budget Tracker</h1><p>Track spending and stay on budget.</p></div></header>
     <main>
-      <AddExpenses categories={categories} onAdd={rows => setExpenses(prev => [...prev, ...rows])} />
+      <AddExpenses categories={categories} onAdd={addExpenses} />
       <Budgets expenses={expenses} budgets={budgets} setBudgets={setBudgets} month={month} setMonth={setMonth} />
       <Charts expenses={expenses} budgets={budgets} month={month} />
       <section>
