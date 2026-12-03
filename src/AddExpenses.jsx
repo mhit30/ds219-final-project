@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { parseCsv } from './csv.js'
 import ExpenseForm from './ExpenseForm.jsx'
 
-export default function AddExpenses({ onAdd }) {
+export default function AddExpenses({ categories, onAdd }) {
   const [tab, setTab] = useState('upload')
   const [message, setMessage] = useState('')
 
@@ -37,7 +37,7 @@ export default function AddExpenses({ onAdd }) {
           </label>
           {message && <p className="muted">{message}</p>}
         </>
-      ) : <ExpenseForm onAdd={x => onAdd([x])} />}
+      ) : <ExpenseForm categories={categories} onAdd={x => onAdd([x])} />}
     </section>
   )
 }

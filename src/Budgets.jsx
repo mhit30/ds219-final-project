@@ -9,6 +9,7 @@ export default function Budgets({ expenses, budgets, setBudgets, month, setMonth
 
   const spent = {}
   for (const x of expenses) if (x.date.startsWith(month)) spent[x.category] = (spent[x.category] || 0) + x.amount
+  const used = new Set(expenses.map(x => x.category))
   const categories = [...new Set([...Object.keys(budgets), ...Object.keys(spent)])].sort()
 
   const setBudget = (category, value) => {
@@ -35,7 +36,7 @@ export default function Budgets({ expenses, budgets, setBudgets, month, setMonth
       </div>
       {categories.length === 0 ? <p>No categories yet. Add expenses or a budget category.</p> : (
         <table>
-          <thead><tr><th>Category</th><th className="num">Spent this month</th><th className="num">Budget (every month)</th><th className="num">Remaining</th></tr></thead>
+          <thead><tr><th>Category</th><th className="num">Spent this month</th><th className="num">Budget (every month)</th><th className="num">Remaining</th><th /></tr></thead>
           <tbody>
             {categories.map(c => {
               const left = budgets[c] == null ? null : budgets[c] - (spent[c] || 0)
@@ -45,11 +46,12 @@ export default function Budgets({ expenses, budgets, setBudgets, month, setMonth
                   <td className="num">{money(spent[c] || 0)}</td>
                   <td className="num"><input type="number" min="0" step="0.01" placeholder="No budget" value={budgets[c] ?? ''} onChange={e => setBudget(c, e.target.value)} /></td>
                   <td className={left < 0 ? 'num error' : 'num'}>{left == null ? '-' : left < 0 ? `${money(-left)} over` : money(left)}</td>
+                  <td>{!used.has(c) && <button className="ghost x" title="Remove category" onClick={() => setBudget(c, '')}>×</button>}</td>
                 </tr>
               )
             })}
             <tr className="total">
-              <td>Total</td><td className="num">{money(sum(spent, categories))}</td><td className="num">{money(sum(budgets, categories))}</td><td />
+              <td>Total</td><td className="num">{money(sum(spent, categories))}</td><td className="num">{money(sum(budgets, categories))}</td><td /><td />
             </tr>
           </tbody>
         </table>
