@@ -12,6 +12,7 @@ export default function App() {
   const [month, setMonth] = useState(latest || new Date().toISOString().slice(0, 7))
 
   const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
+  const categories = [...new Set([...Object.keys(budgets), ...expenses.map(x => x.category)])].sort()
   const total = expenses.reduce((sum, x) => sum + x.amount, 0)
   // Clearing expenses also drops custom categories that never got a budget.
   const clearAll = () => {
@@ -23,7 +24,7 @@ export default function App() {
     <>
     <header><div><h1>Budget Tracker</h1><p>Track spending and stay on budget.</p></div></header>
     <main>
-      <AddExpenses onAdd={rows => setExpenses(prev => [...prev, ...rows])} />
+      <AddExpenses categories={categories} onAdd={rows => setExpenses(prev => [...prev, ...rows])} />
       <Budgets expenses={expenses} budgets={budgets} setBudgets={setBudgets} month={month} setMonth={setMonth} />
       <Charts expenses={expenses} budgets={budgets} month={month} />
       <section>
